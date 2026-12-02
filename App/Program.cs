@@ -88,15 +88,15 @@ namespace HomeLabsOne.TinyCLR.Drivers.Expander
 		{
 			var type = controller.GetType();
 			var method =
-				type.GetMethod( "CreateI2cDevice", new[] { typeof( I2cConnectionSettings ) } ) ??
-				type.GetMethod( "GetDevice", new[] { typeof( I2cConnectionSettings ) } );
+				type.GetMethod( "CreateI2cDevice", [typeof( I2cConnectionSettings )] ) ??
+				type.GetMethod( "GetDevice", [typeof( I2cConnectionSettings )] );
 
 			if( method == null )
 			{
 				throw new NotSupportedException( "No compatible method found to create an I2C device." );
 			}
 
-			return ( I2cDevice )method.Invoke( controller, new object[] { settings } );
+			return ( I2cDevice )method.Invoke( controller, [settings] );
 		}
 	}
 }

@@ -38,6 +38,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Mcp23x17.GpioControllerProvider.cs" />
     <Compile Include="Mcp23x17.cs" />
     <Compile Include="Mcp23x17.Register.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
